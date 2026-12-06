@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monicca Loves Chips</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff8e9;
+  color: #29221d;
+}
+
+header {
+  background: #e53925;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+header h1 {
+  font-size: 36px;
+  margin: 0 0 10px;
+}
+
+header p { margin: 0; }
+
+nav {
+  background: #29221d;
+  padding: 14px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: bold;
+}
+
+section {
+  max-width: 850px;
+  margin: auto;
+  padding: 30px 18px;
+}
+
+h2 { color: #d83220; }
+
+.menu-item {
+  background: white;
+  padding: 18px;
+  margin: 12px 0;
+  border-radius: 12px;
+  border-left: 6px solid #ffbd35;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 3px 10px #00000010;
+}
+
+.price {
+  color: #d83220;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.hotdog {
+  font-size: 75px;
+  text-align: center;
+  background: #ffe5b5;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+button {
+  background: #159447;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 14px 22px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+footer {
+  background: #29221d;
+  color: white;
+  text-align: center;
+  padding: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🍟 Monicca Loves Chips</h1>
+  <p>Fresh, tasty and made with love!</p>
+</header>
+
+<nav>
+  <a href="#menu">Menu</a>
+  <a href="#about">About</a>
+  <a href="#order">Order</a>
+</nav>
+
+<section id="menu">
+  <h2>Our Menu 🍟</h2>
+
+  <div class="menu-item">
+    <span>Small Chips</span>
+    <span class="price">R20</span>
+  </div>
+
+  <div class="menu-item">
+    <span>Medium Chips</span>
+    <span class="price">R44</span>
+  </div>
+
+  <div class="menu-item">
+    <span>Large Chips</span>
+    <span class="price">R55</span>
+  </div>
+
+  <h2>Our Hotdog 🌭</h2>
+  <div class="hotdog">🌭</div>
+
+  <div class="menu-item">
+    <span>Hotdog with wors, fried onions, mustard and tomato sauce</span>
+    <span class="price">R35</span>
+  </div>
+</section>
+
+<section id="about">
+  <h2>Our Story ❤️</h2>
+  <p>
+    Monicca Loves Chips was started by Madiba Katlego
+    from Ivypark, who attended Taxila Secondary School
+    and graduated from the University of Limpopo.
+  </p>
+  <p>
+    Khomotso Maponya from Lenyenye is one of our
+    founders and a head chef.
+  </p>
+  <p><strong>Our address:</strong> 31 Thyme Street Ext 17</p>
+</section>
+
+<section id="order">
+  <h2>Place Your Order 📲</h2>
+
+  <form onsubmit="sendOrder(event)">
+    <label>Your name</label>
+    <input id="customer" type="text" required placeholder="Enter your name">
+
+    <label>Choose your food</label>
+    <select id="food">
+      <option>Small Chips - R20</option>
+      <option>Medium Chips - R44</option>
+      <option>Large Chips - R55</option>
+      <option>Hotdog - R35</option>
+    </select>
+
+    <label>Quantity</label>
+    <input id="quantity" type="number" min="1" value="1" required>
+
+    <label>Extra instructions</label>
+    <textarea id="notes" placeholder="Any special requests?"></textarea>
+
+    <button type="submit">Order on WhatsApp</button>
+  </form>
+</section>
+
+<footer>
+  <p>🍟 Monicca Loves Chips</p>
+  <p>Made with love. Served with flavour!</p>
+</footer>
+
+<script>
+function sendOrder(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("customer").value;
+  const food = document.getElementById("food").value;
+  const quantity = document.getElementById("quantity").value;
+  const notes = document.getElementById("notes").value;
+
+  const message =
+    "Hello Monicca Loves Chips!%0A" +
+    "My name is " + encodeURIComponent(name) + "%0A" +
+    "Order: " + encodeURIComponent(food) + "%0A" +
+    "Quantity: " + quantity + "%0A" +
+    "Notes: " + encodeURIComponent(notes);
+
+  window.open("https://wa.me/27711012818?text=" + message, "_blank");
+}
+</script>
+
+</body>
+</html>
